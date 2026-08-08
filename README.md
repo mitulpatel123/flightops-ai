@@ -34,6 +34,7 @@ Open `http://127.0.0.1:8000/docs` for the API explorer.
 Run tests:
 
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
 
