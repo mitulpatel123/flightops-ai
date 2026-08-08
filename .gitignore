@@ -11,3 +11,7 @@ build/
 *.egg-info/
 .DS_Store
 .vercel
+data/raw/
+data/processed/
+artifacts/models/
+artifacts/reports/

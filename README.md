@@ -153,6 +153,8 @@ GitHub Actions installs the project in a clean Python 3.12 runner and executes t
 - [ ] AWS deployment with Terraform and a cost estimate
 - [ ] Load-test report, SLO, and incident write-up
 
+The trained-model milestone is specified in [Issue #2](https://github.com/mitulpatel123/flightops-ai/issues/2) and begins with a leakage-resistant [data contract](docs/ml/data-contract.md).
+
 ## Project integrity
 
 This is original work. External datasets and libraries will be documented with their sources and licenses. Future capabilities are listed as roadmap items instead of being presented as finished work.
