@@ -74,3 +74,45 @@ def test_validation_rejects_naive_timestamp(tmp_path: Path) -> None:
         response = client.post("/v1/events", json=payload)
 
     assert response.status_code == 422
+
+
+def test_schedule_only_delay_prediction_is_versioned(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    payload = {
+        "flight_date": "2026-08-10",
+        "reporting_airline": "DL",
+        "origin": "iad",
+        "destination": "atl",
+        "crs_departure_time": 815,
+        "crs_elapsed_time": 115,
+        "distance": 534,
+        "distance_group": 3,
+    }
+    with TestClient(app) as client:
+        prediction = client.post("/v1/predictions/delay", json=payload)
+        metadata = client.get("/v1/models/delay/metadata")
+
+    assert prediction.status_code == 200
+    assert 0 <= prediction.json()["probability"] <= 1
+    assert prediction.json()["prediction_time"] == "T-24h"
+    assert prediction.json()["model_version"] == "bts-schedule-logistic-v1"
+    assert metadata.status_code == 200
+    assert metadata.json()["model_version"] == prediction.json()["model_version"]
+
+
+def test_prediction_rejects_invalid_hhmm_time(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    payload = {
+        "flight_date": "2026-08-10",
+        "reporting_airline": "DL",
+        "origin": "IAD",
+        "destination": "ATL",
+        "crs_departure_time": 1265,
+        "crs_elapsed_time": 115,
+        "distance": 534,
+        "distance_group": 3,
+    }
+    with TestClient(app) as client:
+        response = client.post("/v1/predictions/delay", json=payload)
+
+    assert response.status_code == 422

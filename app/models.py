@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -61,3 +61,39 @@ class OperationsSummary(BaseModel):
     delayed_events: int
     cancelled_events: int
     high_risk_flights: int
+
+
+class ScheduledFlight(BaseModel):
+    """Schedule-only fields available at least 24 hours before departure."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    flight_date: date
+    reporting_airline: str = Field(min_length=2, max_length=8)
+    origin: str = Field(min_length=3, max_length=4)
+    destination: str = Field(min_length=3, max_length=4)
+    crs_departure_time: int = Field(ge=0, le=2359)
+    crs_elapsed_time: float = Field(gt=0, le=1440)
+    distance: float = Field(gt=0, le=12000)
+    distance_group: int = Field(ge=1, le=25)
+
+    @field_validator("reporting_airline", "origin", "destination")
+    @classmethod
+    def normalize_code(cls, value: str) -> str:
+        return value.upper()
+
+    @field_validator("crs_departure_time")
+    @classmethod
+    def validate_clock_time(cls, value: int) -> int:
+        if value % 100 >= 60:
+            raise ValueError("crs_departure_time must be HHMM")
+        return value
+
+
+class ModelPrediction(BaseModel):
+    probability: float = Field(ge=0.0, le=1.0)
+    predicted_delayed: bool
+    threshold: float = Field(ge=0.0, le=1.0)
+    model_version: str
+    prediction_time: str = "T-24h"
+    caveat: str

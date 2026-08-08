@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "model_version": "bts-schedule-logistic-v1",
+  "data_manifest_sha256": "b2e487ae5f3bc2737c45ba915994c124231df08e5b094cca6130a7ad90144091",
+  "split_summary": {
+    "train": {
+      "rows": 60000,
+      "positive_prevalence": 0.207383
+    },
+    "validation": {
+      "rows": 15000,
+      "positive_prevalence": 0.192333
+    },
+    "test": {
+      "rows": 15000,
+      "positive_prevalence": 0.240733
+    }
+  },
+  "source_exclusions": {
+    "train": {
+      "source_rows": 7079061,
+      "cancelled": 96315,
+      "diverted": 17499
+    },
+    "validation": {
+      "source_rows": 1645503,
+      "cancelled": 30640,
+      "diverted": 3817
+    },
+    "test": {
+      "source_rows": 1801173,
+      "cancelled": 20994,
+      "diverted": 5403
+    }
+  },
+  "missingness_before_imputation": {
+    "train": {
+      "Month": 0.0,
+      "DayOfWeek": 0.0,
+      "DepHourSin": 0.0,
+      "DepHourCos": 0.0,
+      "CRSElapsedTime": 0.0,
+      "Distance": 0.0,
+      "DistanceGroup": 0.0,
+      "Reporting_Airline": 0.0,
+      "Origin": 0.0,
+      "Dest": 0.0
+    },
+    "validation": {
+      "Month": 0.0,
+      "DayOfWeek": 0.0,
+      "DepHourSin": 0.0,
+      "DepHourCos": 0.0,
+      "CRSElapsedTime": 0.0,
+      "Distance": 0.0,
+      "DistanceGroup": 0.0,
+      "Reporting_Airline": 0.0,
+      "Origin": 0.0,
+      "Dest": 0.0
+    },
+    "test": {
+      "Month": 0.0,
+      "DayOfWeek": 0.0,
+      "DepHourSin": 0.0,
+      "DepHourCos": 0.0,
+      "CRSElapsedTime": 0.0,
+      "Distance": 0.0,
+      "DistanceGroup": 0.0,
+      "Reporting_Airline": 0.0,
+      "Origin": 0.0,
+      "Dest": 0.0
+    }
+  },
+  "model_configuration": {
+    "logistic_regression": {
+      "solver": "liblinear",
+      "max_iter": 400,
+      "search_budget": "single documented baseline"
+    },
+    "hist_gradient_boosting": {
+      "max_iter": 80,
+      "max_leaf_nodes": 31,
+      "learning_rate": 0.08,
+      "l2_regularization": 1.0,
+      "search_budget": "one fixed configuration; no test-set tuning"
+    }
+  },
+  "cost_assumption": {
+    "false_negative": 5.0,
+    "false_positive": 1.0
+  },
+  "majority_class": {
+    "rows": 15000,
+    "positive_prevalence": 0.240733,
+    "roc_auc": 0.5,
+    "pr_auc": 0.240733,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "brier": 0.182781,
+    "threshold": 1.0,
+    "confusion_matrix": {
+      "tn": 11389,
+      "fp": 0,
+      "fn": 3611,
+      "tp": 0
+    }
+  },
+  "logistic_regression": {
+    "validation": {
+      "rows": 15000,
+      "positive_prevalence": 0.192333,
+      "roc_auc": 0.60521,
+      "pr_auc": 0.254973,
+      "precision": 0.232683,
+      "recall": 0.735875,
+      "f1": 0.353568,
+      "brier": 0.154299,
+      "threshold": 0.175,
+      "confusion_matrix": {
+        "tn": 5114,
+        "fp": 7001,
+        "fn": 762,
+        "tp": 2123
+      },
+      "expected_cost": 10811.0
+    },
+    "test": {
+      "rows": 15000,
+      "positive_prevalence": 0.240733,
+      "roc_auc": 0.640094,
+      "pr_auc": 0.335026,
+      "precision": 0.304108,
+      "recall": 0.748269,
+      "f1": 0.432458,
+      "brier": 0.175904,
+      "threshold": 0.175,
+      "confusion_matrix": {
+        "tn": 5206,
+        "fp": 6183,
+        "fn": 909,
+        "tp": 2702
+      },
+      "expected_cost": 10728.0
+    }
+  },
+  "hist_gradient_boosting": {
+    "validation": {
+      "rows": 15000,
+      "positive_prevalence": 0.192333,
+      "roc_auc": 0.593811,
+      "pr_auc": 0.249842,
+      "precision": 0.22511,
+      "recall": 0.729636,
+      "f1": 0.344067,
+      "brier": 0.153222,
+      "threshold": 0.17,
+      "confusion_matrix": {
+        "tn": 4869,
+        "fp": 7246,
+        "fn": 780,
+        "tp": 2105
+      },
+      "expected_cost": 11146.0
+    },
+    "test": {
+      "rows": 15000,
+      "positive_prevalence": 0.240733,
+      "roc_auc": 0.661223,
+      "pr_auc": 0.370512,
+      "precision": 0.291989,
+      "recall": 0.804486,
+      "f1": 0.428466,
+      "brier": 0.171872,
+      "threshold": 0.17,
+      "confusion_matrix": {
+        "tn": 4345,
+        "fp": 7044,
+        "fn": 706,
+        "tp": 2905
+      },
+      "expected_cost": 10574.0
+    }
+  },
+  "calibration": [
+    {
+      "bin": "(-0.001, 0.1]",
+      "rows": 1397,
+      "mean_probability": 0.081552,
+      "observed_rate": 0.108089
+    },
+    {
+      "bin": "(0.1, 0.2]",
+      "rows": 5970,
+      "mean_probability": 0.14784,
+      "observed_rate": 0.174372
+    },
+    {
+      "bin": "(0.2, 0.3]",
+      "rows": 4710,
+      "mean_probability": 0.248463,
+      "observed_rate": 0.287686
+    },
+    {
+      "bin": "(0.3, 0.4]",
+      "rows": 2457,
+      "mean_probability": 0.341435,
+      "observed_rate": 0.359788
+    },
+    {
+      "bin": "(0.4, 0.5]",
+      "rows": 443,
+      "mean_probability": 0.432205,
+      "observed_rate": 0.38149
+    },
+    {
+      "bin": "(0.5, 0.6]",
+      "rows": 23,
+      "mean_probability": 0.52987,
+      "observed_rate": 0.478261
+    }
+  ],
+  "error_slice_rows": 215
+}

@@ -13,5 +13,3 @@ build/
 .vercel
 data/raw/
 data/processed/
-artifacts/models/
-artifacts/reports/

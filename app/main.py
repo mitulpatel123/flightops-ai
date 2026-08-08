@@ -7,7 +7,15 @@ from fastapi import FastAPI, HTTPException, Response, status
 from fastapi.responses import RedirectResponse
 
 from app.db import EventRepository
-from app.models import DelayRisk, FlightEvent, IngestResponse, OperationsSummary
+from app.ml_model import get_delay_model
+from app.models import (
+    DelayRisk,
+    FlightEvent,
+    IngestResponse,
+    ModelPrediction,
+    OperationsSummary,
+    ScheduledFlight,
+)
 from app.service import FlightNotFoundError, OperationsService
 
 
@@ -41,8 +49,8 @@ def create_app(database_path: str | None = None) -> FastAPI:
 
     api = FastAPI(
         title="FlightOps AI",
-        version="0.1.0",
-        description="Airline operations event ingestion and explainable delay-risk API.",
+        version="0.2.0",
+        description="Airline operations ingestion, explainable risk, and evaluated T-24h delay prediction API.",
         lifespan=lifespan,
     )
 
@@ -52,7 +60,7 @@ def create_app(database_path: str | None = None) -> FastAPI:
 
     @api.get("/health")
     def health() -> dict[str, str]:
-        return {"status": "ok", "version": "0.1.0"}
+        return {"status": "ok", "version": "0.2.0"}
 
     @api.post("/v1/events", response_model=IngestResponse, status_code=status.HTTP_201_CREATED)
     def ingest_event(event: FlightEvent, response: Response) -> IngestResponse:
@@ -76,6 +84,15 @@ def create_app(database_path: str | None = None) -> FastAPI:
     def get_summary() -> OperationsSummary:
         metrics.increment("summary_requests")
         return service.summary()
+
+    @api.post("/v1/predictions/delay", response_model=ModelPrediction)
+    def predict_delay(flight: ScheduledFlight) -> ModelPrediction:
+        metrics.increment("delay_predictions")
+        return get_delay_model().predict(flight)
+
+    @api.get("/v1/models/delay/metadata")
+    def delay_model_metadata() -> dict:
+        return get_delay_model().metadata()
 
     @api.get("/metrics", response_class=Response)
     def get_metrics() -> Response:
