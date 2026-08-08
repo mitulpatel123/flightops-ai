@@ -1,0 +1,13 @@
+{
+  "event_id": "evt-demo-001",
+  "flight_id": "DL123",
+  "airline": "Delta Air Lines",
+  "origin": "IAD",
+  "destination": "ATL",
+  "event_type": "delayed",
+  "observed_at": "2026-08-08T17:30:00Z",
+  "departure_delay_minutes": 120,
+  "weather_severity": 0.8,
+  "airport_congestion": 0.7,
+  "aircraft_turnaround_minutes": 20
+}

@@ -1,0 +1,12 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      FLIGHTOPS_DB_PATH: /data/flightops.db
+    volumes:
+      - flightops-data:/data
+
+volumes:
+  flightops-data:

@@ -1,0 +1,67 @@
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.main import create_app
+
+
+def sample_event(event_id: str = "evt-001") -> dict:
+    return {
+        "event_id": event_id,
+        "flight_id": "DL123",
+        "airline": "Delta Air Lines",
+        "origin": "iad",
+        "destination": "atl",
+        "event_type": "delayed",
+        "observed_at": "2026-08-08T17:30:00Z",
+        "departure_delay_minutes": 120,
+        "weather_severity": 0.8,
+        "airport_congestion": 0.7,
+        "aircraft_turnaround_minutes": 20,
+    }
+
+
+def test_ingestion_is_idempotent_and_drives_summary(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    with TestClient(app) as client:
+        first = client.post("/v1/events", json=sample_event())
+        duplicate = client.post("/v1/events", json=sample_event())
+        risk = client.get("/v1/flights/DL123/risk")
+        summary = client.get("/v1/operations/summary")
+        metrics = client.get("/metrics")
+
+    assert first.status_code == 201
+    assert first.json()["created"] is True
+    assert first.json()["event"]["origin"] == "IAD"
+    assert duplicate.status_code == 200
+    assert duplicate.json()["created"] is False
+    assert risk.status_code == 200
+    assert risk.json()["level"] == "high"
+    assert summary.json() == {
+        "total_events": 1,
+        "distinct_flights": 1,
+        "delayed_events": 1,
+        "cancelled_events": 0,
+        "high_risk_flights": 1,
+    }
+    assert "flightops_events_created_total 1" in metrics.text
+    assert "flightops_events_deduplicated_total 1" in metrics.text
+
+
+def test_unknown_flight_returns_typed_404(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    with TestClient(app) as client:
+        response = client.get("/v1/flights/UNKNOWN/risk")
+
+    assert response.status_code == 404
+    assert response.json() == {"detail": "flight not found"}
+
+
+def test_validation_rejects_naive_timestamp(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    payload = sample_event()
+    payload["observed_at"] = "2026-08-08T17:30:00"
+    with TestClient(app) as client:
+        response = client.post("/v1/events", json=payload)
+
+    assert response.status_code == 422
