@@ -21,6 +21,15 @@ def sample_event(event_id: str = "evt-001") -> dict:
     }
 
 
+def test_root_redirects_to_api_docs(tmp_path: Path) -> None:
+    app = create_app(str(tmp_path / "test.db"))
+    with TestClient(app, follow_redirects=False) as client:
+        response = client.get("/")
+
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
+
+
 def test_ingestion_is_idempotent_and_drives_summary(tmp_path: Path) -> None:
     app = create_app(str(tmp_path / "test.db"))
     with TestClient(app) as client:
