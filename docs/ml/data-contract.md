@@ -1,6 +1,6 @@
 # Flight-delay model data contract
 
-Status: proposed for [Issue #2](https://github.com/mitulpatel123/flightops-ai/issues/2)
+Status: accepted and implemented for [Issue #2](https://github.com/mitulpatel123/flightops-ai/issues/2)
 
 ## Decision this contract protects
 

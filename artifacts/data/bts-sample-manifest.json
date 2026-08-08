@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "source": "BTS Reporting Carrier On-Time Performance",
+  "source_table": "Reporting Carrier On-Time Performance (1987-present)",
+  "period": {
+    "start": "2024-01",
+    "end": "2025-06"
+  },
+  "sampling": {
+    "method": "deterministic uniform sample after cohort filtering",
+    "rows_per_month": 5000,
+    "random_seed": 1062
+  },
+  "required_columns": [
+    "Year",
+    "Month",
+    "DayofMonth",
+    "DayOfWeek",
+    "FlightDate",
+    "Reporting_Airline",
+    "Origin",
+    "Dest",
+    "CRSDepTime",
+    "CRSArrTime",
+    "CRSElapsedTime",
+    "Distance",
+    "DistanceGroup",
+    "ArrDel15",
+    "Cancelled",
+    "Diverted"
+  ],
+  "processed_file": "bts-schedule-sample.csv.gz",
+  "processed_rows": 90000,
+  "processed_sha256": "298bc459eae629fa393961e2844be617019d800a05e63c29209548d5261c6b12",
+  "sources": [
+    {
+      "month": "2024-01",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+      "zip_bytes": 27573265,
+      "zip_sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd",
+      "rows_total": 547271,
+      "rows_cancelled": 20389,
+      "rows_diverted": 1512,
+      "rows_eligible": 525370,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-02",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+      "zip_bytes": 25086854,
+      "zip_sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a",
+      "rows_total": 519221,
+      "rows_cancelled": 3002,
+      "rows_diverted": 950,
+      "rows_eligible": 515269,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-03",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_3.zip",
+      "zip_bytes": 29313663,
+      "zip_sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013",
+      "rows_total": 591767,
+      "rows_cancelled": 5120,
+      "rows_diverted": 1234,
+      "rows_eligible": 585413,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-04",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_4.zip",
+      "zip_bytes": 28540589,
+      "zip_sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a",
+      "rows_total": 582185,
+      "rows_cancelled": 4035,
+      "rows_diverted": 1235,
+      "rows_eligible": 576915,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-05",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_5.zip",
+      "zip_bytes": 31139902,
+      "zip_sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04",
+      "rows_total": 609743,
+      "rows_cancelled": 8244,
+      "rows_diverted": 2273,
+      "rows_eligible": 599226,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-06",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_6.zip",
+      "zip_bytes": 31226761,
+      "zip_sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab",
+      "rows_total": 611132,
+      "rows_cancelled": 7876,
+      "rows_diverted": 1984,
+      "rows_eligible": 601272,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-07",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_7.zip",
+      "zip_bytes": 34427174,
+      "zip_sha256": "4d992fee134137b3fa43094d7e8cf4a8e6feaa6a422cffb4063f1ed6c7f3f731",
+      "rows_total": 634613,
+      "rows_cancelled": 18372,
+      "rows_diverted": 2303,
+      "rows_eligible": 613938,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-08",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_8.zip",
+      "zip_bytes": 30854511,
+      "zip_sha256": "58d651379af90cc44635657e95fe098567ff954046aec21d6d2cd18424a317f9",
+      "rows_total": 619025,
+      "rows_cancelled": 12714,
+      "rows_diverted": 2008,
+      "rows_eligible": 604303,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-09",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_9.zip",
+      "zip_bytes": 28433978,
+      "zip_sha256": "c0df7503b0050ca46099dab1edfffa33464a0a1031ad712c542af6a4ecece24c",
+      "rows_total": 582622,
+      "rows_cancelled": 3499,
+      "rows_diverted": 861,
+      "rows_eligible": 578262,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-10",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_10.zip",
+      "zip_bytes": 29418453,
+      "zip_sha256": "a417136d6c1663736437dfeeacefa5b93b82e9db322c863c2f57b19bdd3f04fb",
+      "rows_total": 615497,
+      "rows_cancelled": 6284,
+      "rows_diverted": 699,
+      "rows_eligible": 608514,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-11",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+      "zip_bytes": 28149354,
+      "zip_sha256": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a",
+      "rows_total": 575404,
+      "rows_cancelled": 2629,
+      "rows_diverted": 842,
+      "rows_eligible": 571933,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2024-12",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip",
+      "zip_bytes": 30150370,
+      "zip_sha256": "a324577aa76d1f0aa36239f8010b6b5270fea0ff5ac846177753b76a42c5d01c",
+      "rows_total": 590581,
+      "rows_cancelled": 4151,
+      "rows_diverted": 1598,
+      "rows_eligible": 584832,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-01",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip",
+      "zip_bytes": 27108664,
+      "zip_sha256": "868387dcedaef1b8d8392e608e642219fde50d594c3cf2094aec858167629ccf",
+      "rows_total": 539747,
+      "rows_cancelled": 16312,
+      "rows_diverted": 1166,
+      "rows_eligible": 522269,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-02",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_2.zip",
+      "zip_bytes": 25302583,
+      "zip_sha256": "12dc8dbdb3c8b3c20d4c00a8b188196ae202f781a8760871ae502a9c733d0ecd",
+      "rows_total": 504884,
+      "rows_cancelled": 7405,
+      "rows_diverted": 1003,
+      "rows_eligible": 496476,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-03",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_3.zip",
+      "zip_bytes": 30544825,
+      "zip_sha256": "9c80fbc2112cdbf3f0613ec2001ba019b3ad75511cd69657080736e7eda9cef4",
+      "rows_total": 600872,
+      "rows_cancelled": 6923,
+      "rows_diverted": 1648,
+      "rows_eligible": 592301,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-04",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_4.zip",
+      "zip_bytes": 29369186,
+      "zip_sha256": "f3718431e988e2afd53a1714dfca37f67355b6fc06b02eb506bffa39300d608c",
+      "rows_total": 583950,
+      "rows_cancelled": 4914,
+      "rows_diverted": 1306,
+      "rows_eligible": 577730,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-05",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_5.zip",
+      "zip_bytes": 30830593,
+      "zip_sha256": "17c3419d7169b313b2bc8ddd3fd57e1e2d4d959c35f2da17f6a5610d4bac7d63",
+      "rows_total": 605648,
+      "rows_cancelled": 6344,
+      "rows_diverted": 1730,
+      "rows_eligible": 597574,
+      "rows_sampled": 5000
+    },
+    {
+      "month": "2025-06",
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_6.zip",
+      "zip_bytes": 31131411,
+      "zip_sha256": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6",
+      "rows_total": 611575,
+      "rows_cancelled": 9736,
+      "rows_diverted": 2367,
+      "rows_eligible": 599472,
+      "rows_sampled": 5000
+    }
+  ]
+}
