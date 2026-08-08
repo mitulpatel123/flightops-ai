@@ -8,4 +8,5 @@ htmlcov/
 *.db
 dist/
 build/
+*.egg-info/
 .DS_Store
