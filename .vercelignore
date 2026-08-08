@@ -1,0 +1,12 @@
+.git/
+.pytest_cache/
+.venv/
+**/__pycache__/
+data/raw/
+data/processed/
+tests/
+scripts/
+ml/
+artifacts/data/
+artifacts/reports/
+docs/
