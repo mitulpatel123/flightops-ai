@@ -1,6 +1,7 @@
 # FlightOps AI
 
 [![CI](https://github.com/mitulpatel123/flightops-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/mitulpatel123/flightops-ai/actions/workflows/ci.yml)
+[![Live API](https://img.shields.io/badge/Live_API-Open_Docs-000000?logo=vercel&logoColor=white)](https://flightops-ai-mu.vercel.app/docs)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.133-009688?logo=fastapi&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -8,6 +9,8 @@
 **An airline-operations intelligence API that turns live flight events into explainable delay-risk signals.**
 
 FlightOps AI is a tested vertical slice of an operations platform: it accepts retry-safe flight events, persists them, scores operational risk, explains every score, and exposes summaries and service metrics. It is intentionally small enough to understand in minutes while demonstrating the engineering decisions needed to evolve it into a cloud data and ML system.
+
+**Live demo:** [Open the interactive API documentation](https://flightops-ai-mu.vercel.app/docs) or check the [health endpoint](https://flightops-ai-mu.vercel.app/health). The serverless demo uses ephemeral storage; see the documented limitations below.
 
 ## What it demonstrates
 
@@ -33,7 +36,7 @@ FlightOps AI is a tested vertical slice of an operations platform: it accepts re
 1. Read the [risk engine](app/risk.py) to see transparent feature contributions and model versioning.
 2. Read the [API test](tests/test_api.py) to see idempotency, validation, risk, summaries, and metrics working together.
 3. Read the [architecture notes](docs/architecture.md) for current tradeoffs and the production evolution path.
-4. Open `/docs` after starting the service to exercise every endpoint in the generated API explorer.
+4. Open the [live API explorer](https://flightops-ai-mu.vercel.app/docs) to exercise every endpoint without local setup.
 
 ## Architecture
 
