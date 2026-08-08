@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from threading import Lock
 
 from fastapi import FastAPI, HTTPException, Response, status
+from fastapi.responses import RedirectResponse
 
 from app.db import EventRepository
 from app.models import DelayRisk, FlightEvent, IngestResponse, OperationsSummary
@@ -26,7 +27,8 @@ class ServiceMetrics:
 
 
 def create_app(database_path: str | None = None) -> FastAPI:
-    resolved_path = database_path or os.getenv("FLIGHTOPS_DB_PATH", "flightops.db")
+    default_path = "/tmp/flightops.db" if os.getenv("VERCEL") else "flightops.db"
+    resolved_path = database_path or os.getenv("FLIGHTOPS_DB_PATH", default_path)
     threshold = float(os.getenv("FLIGHTOPS_HIGH_RISK_THRESHOLD", "0.70"))
     repository = EventRepository(resolved_path)
     service = OperationsService(repository, threshold)
@@ -43,6 +45,10 @@ def create_app(database_path: str | None = None) -> FastAPI:
         description="Airline operations event ingestion and explainable delay-risk API.",
         lifespan=lifespan,
     )
+
+    @api.get("/", include_in_schema=False)
+    def index() -> RedirectResponse:
+        return RedirectResponse(url="/docs")
 
     @api.get("/health")
     def health() -> dict[str, str]:

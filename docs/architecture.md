@@ -4,6 +4,17 @@
 
 The API uses a deliberately small layered design:
 
+```mermaid
+flowchart TB
+    P["Flight event producer"] -->|"POST /v1/events"| API["FastAPI boundary"]
+    API -->|"validated FlightEvent"| SVC["OperationsService"]
+    SVC --> REPO["EventRepository"]
+    REPO --> DB[("SQLite")]
+    SVC --> RISK["Risk engine"]
+    RISK -->|"score + factors + version"| API
+    API --> METRICS["Prometheus-compatible counters"]
+```
+
 1. FastAPI validates requests and exposes OpenAPI documentation.
 2. `OperationsService` holds application behavior.
 3. `EventRepository` isolates persistence and enforces event idempotency with a unique key.
@@ -11,6 +22,8 @@ The API uses a deliberately small layered design:
 5. Service metrics record created events, deduplicated events, summary requests, and risk requests.
 
 SQLite keeps the first milestone reproducible. The repository boundary allows a later PostgreSQL implementation without rewriting the API or domain logic.
+
+For the serverless demo, SQLite is created under `/tmp`, which is writable but ephemeral. This is deliberate demo infrastructure, not a claim of durable cloud persistence.
 
 ## Reliability decisions
 
@@ -23,18 +36,21 @@ SQLite keeps the first milestone reproducible. The repository boundary allows a 
 
 ## Planned production evolution
 
-```text
-Public data sources
-      |
-Ingestion worker -> Queue / retry / dead-letter handling
-      |
-PostgreSQL + object storage -> Feature pipeline -> Versioned model
-      |                                           |
-FastAPI + cache ----------------------------> Evaluation store
-      |
-React operations dashboard + incident assistant
-      |
-Metrics, traces, logs, SLOs, load tests
+```mermaid
+flowchart TB
+    D["Public aviation + weather data"] --> W["Ingestion workers"]
+    W --> Q["Queue + retries + dead-letter handling"]
+    Q --> PG[("PostgreSQL")]
+    Q --> OBJ[("Object storage")]
+    PG --> F["Feature pipeline"]
+    OBJ --> F
+    F --> MODEL["Versioned delay model"]
+    MODEL --> EVAL["Evaluation store"]
+    PG --> API["FastAPI + cache"]
+    MODEL --> API
+    API --> UI["React operations dashboard"]
+    API --> ASSIST["Cited incident assistant"]
+    API --> OBS["Metrics + traces + logs + SLOs"]
 ```
 
 Each future component must include an acceptance test and evidence report before it is listed as a completed skill.
